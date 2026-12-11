@@ -24,6 +24,30 @@
           "value": "该问题考察每个预先指定长度的起始导数值序列能否在不同分拆中完全相同。零阶和一阶值相等分别推出分拆长度和大小相等。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive order hypothesis excludes a prescribed order of zero and the inner range includes zero. Multiset summation gives zero for the empty partition. Formal derivatives are defined also beyond the degree and are then zero.",
+        "correspondence": {
+          "conclusion": "For each prescribed positive order there is a single pair whose iterated derivative evaluations at one coincide at every order from zero through the prescribed order, inclusive.",
+          "correspondence": "Lean represents sorted sequences by their part multisets, forms the polynomial in Equation One over the integers and uses iterated formal differentiation and evaluation at one. Integer coefficients and evaluation at the integer one give the same equalities as in the paper.",
+          "definitions": "Page one defines partitions of nonnegative sizes including the empty case. Equation One on page two counts one monomial for each occurrence of a positive part. Page three and Example Eight identify the original polynomial with derivative order zero.",
+          "hypotheses": "The maximum derivative order is a positive integer fixed before choosing the witnesses. The paper stipulates distinct partitions. The two sizes and lengths are not parameters prescribed by the question.",
+          "reviewer": "site-review-vLvBbKhm718KTBjKBY4SNJO91rsNU-XL3tvSaENlEJ4",
+          "scope": "The fixed order collision is the subquestion immediately after Question Nine. The printed question asks for a positive separating order within a largest part bound for a pair already given. Proposition Ten is a partial answer for order two. The later fixed size and length refinement asks for a separation threshold.",
+          "source_statement": "Section Three, printed page nine, first paragraph after Question Nine and immediately before Proposition Ten, asks for unequal partitions with matching evaluations through a positive order fixed in advance."
+        },
+        "dependencies": "The target uses Mathlib for natural number partitions, multiset sums, integer polynomials, derivatives and evaluation. Proposition Ten supplies partial evidence for order two, without adding any premise to the Lean proposition.",
+        "domains": "The size indices, positive part values and derivative orders are natural numbers. Polynomial coefficients and evaluations at one are integral, with the same equality over the reals for these integer coefficient polynomials.",
+        "evidence": {
+          "audit_sha256": "fead3887eec9ab8dd0480c407377f89bbe1396d747c95e2dcbf9e2731a1a65b0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b29bbbf9fc1abcd7028e62f18ceb1d064cb5d92fa4f9252501f985cd65cee80d"
+        },
+        "nonvacuity": "The distinctness condition excludes using an identical pair. Equality at orders zero and one forces a common length and size. Proposition Ten supplies witnesses for the second order case. The claim requires a suitable pair for every prescribed positive order.",
+        "preparer": "site-publication-de372a6c3c02d479aeaac42240f45c2f439c1311",
+        "reviewer": "site-review-vLvBbKhm718KTBjKBY4SNJO91rsNU-XL3tvSaENlEJ4",
+        "source_sha256": "27b22e2eb8a5d5bf91a2835bdaf4f50123982fc90a96a53bea488effc0b04e47",
+        "target_digest": "12aececdd923955a3a5cc9d2374fabc0a9479b6dc432c3c48a93ce196b486669"
+      },
       "source": {
         "authors": [
           "Madeline Locus Dawsey",
@@ -36,7 +60,7 @@
         "revision": "de372a6c3c02d479aeaac42240f45c2f439c1311",
         "sha256": "27b22e2eb8a5d5bf91a2835bdaf4f50123982fc90a96a53bea488effc0b04e47"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "12aececdd923955a3a5cc9d2374fabc0a9479b6dc432c3c48a93ce196b486669"
     }
   }
