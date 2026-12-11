@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-094003-372E-FixedOrderDerivativeCollisionsForPartitionPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$, do there exist two distinct integer partitions $\\lambda$ and $\\mu$ such that\n$$f_\\lambda^{(r)}(1)=f_\\mu^{(r)}(1)\\qquad\\text{for every integer }0\\le r\\le d?$$\nThe pair may depend on $d$. The partition sizes are not prescribed, and no bound on $d$ in terms of the largest parts is imposed.",
+          "title": "Fixed-order derivative collisions for partition polynomials",
+          "value": "Asks whether any prescribed initial segment of the derivative evaluations at one can coincide for distinct partitions. Equality at orders zero and one forces equal length and size."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，是否都存在两个不同的整数分拆 $\\lambda$ 和 $\\mu$，使得\n$$f_\\lambda^{(r)}(1)=f_\\mu^{(r)}(1)\\qquad\\text{对每个满足 }0\\le r\\le d\\text{ 的整数 }r\\text{ 都成立？}$$\n这对分拆可以随 $d$ 选取。分拆大小未预先指定，$d$ 不受两个分拆最大部件的限制。",
+          "title": "分拆多项式在预定阶数以内的导数碰撞",
+          "value": "该问题考察每个预先指定长度的起始导数值序列能否在不同分拆中完全相同。零阶和一阶值相等分别推出分拆长度和大小相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Madeline Locus Dawsey",
+          "Tyler Russell",
+          "Dannie Urban"
+        ],
+        "locator": "Section Three, printed page nine, first paragraph after Question Nine, immediately before Proposition Ten. Partition and partition polynomial definitions are on printed pages one and two. 第三节印刷第九页，问题九之后、命题十之前的第一段。整数分拆和分拆多项式的定义见印刷第一页和第二页。",
+        "path": "README.md",
+        "prior_credit": "Dawsey, Russell, and Urban pose the fixed-order search and prove a second-order case in Proposition Ten. They credit Matthew Just for introducing partition polynomials. 道西、拉塞尔和厄本提出这一固定阶数的子问，并在命题十中证明二阶情形。论文将分拆多项式的引入归功于 Matthew Just。",
+        "revision": "de372a6c3c02d479aeaac42240f45c2f439c1311",
+        "sha256": "27b22e2eb8a5d5bf91a2835bdaf4f50123982fc90a96a53bea488effc0b04e47"
+      },
+      "state": "preparing",
+      "target_digest": "12aececdd923955a3a5cc9d2374fabc0a9479b6dc432c3c48a93ce196b486669"
+    }
+  }
 }
