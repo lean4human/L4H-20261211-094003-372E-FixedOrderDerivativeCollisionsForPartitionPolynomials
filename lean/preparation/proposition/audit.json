@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For size zero, the multiset must be empty because a nonempty multiset of positive parts has positive sum.",
+      "clause": "partition-domain",
+      "conclusion": "The two witnesses may have any sizes supported by the partition type. Common size follows separately from the first derivative equality.",
+      "definitions": "A positive part multiset of sum equal to its size is the sorted sequence of positive integers in the paper, with order forgotten.",
+      "dependencies": "The type of natural number partitions in Mathlib carries positivity and the condition on the sum of its parts.",
+      "hypotheses": "The partition type supplies positive parts and the size sum for both witnesses by construction.",
+      "nonvacuity": "The witness type has empty and nonempty inhabitants. The collision and distinctness conditions restrict which pairs qualify.",
+      "quantifiers": "The two natural number sizes and their partitions are existentially chosen after the universally prescribed order.",
+      "scope_and_credit": "The partition domain and the empty convention come from the authors on printed page one of the source paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty multiset gives the zero polynomial. A missing part has coefficient zero in the finite multiset sum.",
+      "clause": "partition-polynomial",
+      "conclusion": "The Lean construction yields the unnormalized partition polynomial defined on printed page two and used in the collision question.",
+      "definitions": "Summing a power over the parts multiset groups identical exponents into the multiplicity coefficients of Equation One.",
+      "dependencies": "The definition uses Mathlib polynomial powers and multiset summation on the parts of the partition.",
+      "hypotheses": "Parts are positive and the multiset is finite, so the polynomial has finite support and zero constant coefficient.",
+      "nonvacuity": "The construction preserves repeated parts as repeated summands. Different multiplicities give different coefficients.",
+      "quantifiers": "The polynomial formula applies to each chosen partition and sums one power for every occurrence of each positive part.",
+      "scope_and_credit": "Equation One is the paper’s adopted definition. The authors credit Matthew Just for introducing the partition polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One is the first permitted prescribed order. The stated maximum can be arbitrarily large.",
+      "clause": "fixed-positive-order",
+      "conclusion": "For each admissible order the target asserts two distinct witnesses with the stated equalities through that order.",
+      "definitions": "Fixing the order means prescribing a maximum derivative order in advance and using the whole initial range.",
+      "dependencies": "The order and comparison use natural numbers and ordinary order relations. Both witness sizes are bound existentially.",
+      "hypotheses": "Strict positivity applies only to the prescribed order. Partition sizes and largest parts impose no restriction on which orders are permitted.",
+      "nonvacuity": "The positivity guard is satisfied by order two, for example. Proposition Ten provides collision witnesses for that order.",
+      "quantifiers": "For every positive order, the existential pair comes after that order and may depend on it. The same pair serves all lower orders.",
+      "scope_and_credit": "The source is the paragraph following Question Nine. The numbered question places the pair first and asks for separation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty partition cannot collide with a nonempty one through order zero, which evaluates to the number of parts.",
+      "clause": "distinct-witnesses",
+      "conclusion": "The conjunct ensures the two partitions are genuinely different even when the derivative evaluations agree.",
+      "definitions": "Sorted sequences coincide exactly when their part multisets coincide. Inequality of the two multisets is distinctness of their partitions.",
+      "dependencies": "Both part fields live in the same multiset type, which allows comparison of part data at independently bound size indices.",
+      "hypotheses": "Both witnesses are natural number partitions. The multiset inequality is a required part of a witness.",
+      "nonvacuity": "Taking the same partition twice would satisfy the equalities automatically. Multiset inequality excludes that choice.",
+      "quantifiers": "The distinctness test is imposed on the single existentially chosen pair for the fixed order before quantifying over the derivative orders.",
+      "scope_and_credit": "The explicit requirement of unequal partitions is the authors’ language in the paragraph immediately after Question Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper endpoint and the zero order evaluation are included. An order exceeding both degrees gives zero on both sides.",
+      "clause": "initial-derivative-collision",
+      "conclusion": "The two integer values are equal at every permitted order. In particular, orders zero and one force equal length and equal size.",
+      "definitions": "Iterating the formal derivative zero times gives the original polynomial. Each iterate on each side is evaluated at one.",
+      "dependencies": "Mathlib supplies formal derivatives and evaluation of integer polynomials, which agree with the evaluations in the paper.",
+      "hypotheses": "The range predicate is the natural order comparison with the prescribed maximum. It applies to every order starting at zero.",
+      "nonvacuity": "The equalities at zero and one impose constraints on the distinct witnesses. Proposition Ten gives the second order case.",
+      "quantifiers": "Every natural derivative order up to the prescribed positive order is checked on the same witness pair.",
+      "scope_and_credit": "The inclusive range comes from the fixed order paragraph. Proposition Ten provides partial evidence for the second order case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b29bbbf9fc1abcd7028e62f18ceb1d064cb5d92fa4f9252501f985cd65cee80d",
+  "repository": "lean4human/L4H-20261211-094003-372E-FixedOrderDerivativeCollisionsForPartitionPolynomials",
+  "reviewer_operation": "site-review-vLvBbKhm718KTBjKBY4SNJO91rsNU-XL3tvSaENlEJ4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source paragraph fixes a positive derivative order and asks for unequal partitions whose evaluations at one agree for every order through it. The definitions on pages one and two and the order zero convention on page three and in Example Eight account for each operation in the Lean target. The quantifier over the order precedes the witness pair. The equalities at orders zero and one imply common length and size. The largest part bound belongs to printed Question Nine. The general fixed order question is posed separately in the following paragraph, and Proposition Ten covers the second order case.",
+  "source_digest": "27b22e2eb8a5d5bf91a2835bdaf4f50123982fc90a96a53bea488effc0b04e47",
+  "target_id": "proposition"
+}
