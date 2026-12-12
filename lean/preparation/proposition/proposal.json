@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An integer partition is a finite nonincreasing sequence of positive integers. Its size is the sum of the parts. The empty partition of zero is allowed.",
+      "id": "partition-domain",
+      "lean_fragment": "    ∃ (n m : ℕ) (p : Nat.Partition n) (q : Nat.Partition m),\n      p.parts ≠ q.parts ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $m_i(\\lambda)$ denotes the multiplicity of the part $i$, the partition polynomial is\n$$f_\\lambda(x)=\\sum_{i\\ge 1} m_i(\\lambda)x^i.$$\nOnly finitely many terms are nonzero.",
+      "id": "partition-polynomial",
+      "lean_fragment": "  let partitionPolynomial (n : ℕ) (p : Nat.Partition n) : Polynomial ℤ :=\n    (p.parts.map (fun i => (Polynomial.X : Polynomial ℤ) ^ i)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $d$, do there exist two distinct integer partitions $\\lambda$ and $\\mu$ such that\n$$f_\\lambda^{(r)}(1)=f_\\mu^{(r)}(1)\\qquad\\text{for every integer }0\\le r\\le d?$$\nThe pair may depend on $d$. The partition sizes are not prescribed, and no bound on $d$ in terms of the largest parts is imposed.",
+      "id": "fixed-positive-order",
+      "lean_fragment": "  ∀ d : ℕ, 0 < d →\n    ∃ (n m : ℕ) (p : Nat.Partition n) (q : Nat.Partition m),\n      p.parts ≠ q.parts ∧\n        ∀ r : ℕ, r ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct partitions have different multisets of parts.",
+      "id": "distinct-witnesses",
+      "lean_fragment": "    ∃ (n m : ℕ) (p : Nat.Partition n) (q : Nat.Partition m),\n      p.parts ≠ q.parts ∧\n        ∀ r : ℕ, r ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order-zero derivative is the polynomial itself.",
+      "id": "iterated-derivative",
+      "lean_fragment": "  let iteratedDerivative (r : ℕ) (f : Polynomial ℤ) : Polynomial ℤ :=\n    Nat.rec (motive := fun _ => Polynomial ℤ) f (fun _ g => Polynomial.derivative g) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f_\\lambda^{(r)}(1)=f_\\mu^{(r)}(1)\\qquad\\text{for every integer }0\\le r\\le d?$$\nThe pair may depend on $d$. The partition sizes are not prescribed, and no bound on $d$ in terms of the largest parts is imposed.",
+      "id": "initial-derivative-collision",
+      "lean_fragment": "        ∀ r : ℕ, r ≤ d →\n          (iteratedDerivative r (partitionPolynomial n p)).eval 1 =\n          (iteratedDerivative r (partitionPolynomial m q)).eval 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2daa5eb79e94ca331d7d5e01a1e9ae54043f3b04",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition records one pair of distinct partitions for each prescribed positive order. It uses unnormalized partition polynomials and includes evaluation of the original polynomial as order zero.",
+      "credit": "Madeline Locus Dawsey, Tyler Russell, and Dannie Urban pose the subquestion in the first paragraph after Question Nine and give the second order case in Proposition Ten. They credit Matthew Just with introducing partition polynomials.",
+      "motivation": "Evaluating a partition polynomial and its first derivative at one recovers the number and sum of its parts, respectively. The authors ask whether the initial derivative values through any prescribed positive order can all coincide for two different partitions.",
+      "statement": "For every positive integer $d$, do there exist two distinct integer partitions $\\lambda$ and $\\mu$ such that\n$$f_\\lambda^{(r)}(1)=f_\\mu^{(r)}(1)\\qquad\\text{for every integer }0\\le r\\le d?$$\nThe pair may depend on $d$. The partition sizes are not prescribed, and no bound on $d$ in terms of the largest parts is imposed.",
+      "title": "Fixed-order derivative collisions for partition polynomials"
+    },
+    "zh": {
+      "contribution": "Lean 命题先给定正阶数，再要求存在同一对不同分拆，使整段导数值逐项相等。这里使用未归一化的分拆多项式，并把原多项式在一处的取值计作零阶。",
+      "credit": "Madeline Locus Dawsey、Tyler Russell 和 Dannie Urban 在问题九之后的第一段提出该子问，并在命题十给出二阶情形。论文将分拆多项式的引入归功于 Matthew Just。",
+      "motivation": "分拆多项式和它的一阶导数在一处的取值分别给出部件个数和部件之和。作者问，对每个预先指定的正整数阶数，能否选出两个不同分拆，使两者从零阶到指定阶的导数值逐项相等。",
+      "statement": "对每个正整数 $d$，是否都存在两个不同的整数分拆 $\\lambda$ 和 $\\mu$，使得\n$$f_\\lambda^{(r)}(1)=f_\\mu^{(r)}(1)\\qquad\\text{对每个满足 }0\\le r\\le d\\text{ 的整数 }r\\text{ 都成立？}$$\n这对分拆可以随 $d$ 选取。分拆大小未预先指定，$d$ 不受两个分拆最大部件的限制。",
+      "title": "分拆多项式在预定阶数以内的导数碰撞"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-094003-372E-FixedOrderDerivativeCollisionsForPartitionPolynomials",
+  "review_scope": {
+    "boundary_cases": "The domain includes the empty partition of zero. Natural derivative orders include zero, and formal differentiation defines the zero polynomial once the degree is exceeded.",
+    "correspondence": {
+      "conclusion": "For every order from zero through the prescribed order, both derivatives evaluated at one agree.",
+      "correspondence": "Lean uses natural partitions and an integer monomial sum, recurses on the order with the original polynomial as base, and expresses the simultaneous equalities at one.",
+      "definitions": "Printed pages one and two define partitions and their unnormalized polynomials. Example Eight on printed page eight explicitly gives the order zero convention.",
+      "hypotheses": "The prescribed order is positive. Both sizes are free to be chosen. The witnesses are distinct and a single pair is used for the whole segment.",
+      "reviewer": "site-review-17_v62VlYANLA893VVoj9ayQNXAfGso9LHWX8-SJbO4",
+      "scope": "The target states the affirmative fixed order collision assertion of the paragraph. Proposition Ten gives the second order case. The printed numbered question quantifies over partition pairs first and seeks a separating derivative with a largest part bound.",
+      "source_statement": "Section Three on printed page nine asks for unequal partitions with coincident derivative evaluations through a fixed positive order in the first paragraph after Question Nine."
+    },
+    "dependencies": "The target imports Mathlib. Its polynomial and iterated derivative are local definitions using multiset sums, natural recursion and formal differentiation.",
+    "domains": "Both partition sizes and both derivative indices are naturals. The polynomials and their evaluations at one are integral.",
+    "nonvacuity": "Proposition Ten supplies distinct partitions of equal size and length with equal second derivative values at one. Equality of the first two values follows from the observations on printed page two.",
+    "preparer": "site-publication-2daa5eb79e94ca331d7d5e01a1e9ae54043f3b04",
+    "reviewer": "site-review-17_v62VlYANLA893VVoj9ayQNXAfGso9LHWX8-SJbO4",
+    "source_sha256": "1442b23789108e96871121d2c435d055e22efbe4191df4b08d8eb84ab57714d7",
+    "target_digest": "45962459ee4df283fa355072992c42cde64b548f7e7cb9669ed1686578e02bf7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Madeline Locus Dawsey",
+      "Tyler Russell",
+      "Dannie Urban"
+    ],
+    "locator": "Section Three, printed page nine, first paragraph after Question Nine, immediately before Proposition Ten. Partition and partition polynomial definitions are on printed pages one and two. 第三节印刷第九页，问题九之后、命题十之前的第一段。整数分拆和分拆多项式的定义见印刷第一页和第二页。",
+    "path": "README.md",
+    "prior_credit": "Dawsey, Russell, and Urban pose the fixed-order search and prove a second-order case in Proposition Ten. They credit Matthew Just for introducing partition polynomials. 道西、拉塞尔和厄本提出这一固定阶数的子问，并在命题十中证明二阶情形。论文将分拆多项式的引入归功于 Matthew Just。",
+    "revision": "2daa5eb79e94ca331d7d5e01a1e9ae54043f3b04",
+    "sha256": "1442b23789108e96871121d2c435d055e22efbe4191df4b08d8eb84ab57714d7"
+  },
+  "source_digest": "1442b23789108e96871121d2c435d055e22efbe4191df4b08d8eb84ab57714d7",
+  "sources": {
+    "README.md": {
+      "sha256": "1442b23789108e96871121d2c435d055e22efbe4191df4b08d8eb84ab57714d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let partitionPolynomial (n : ℕ) (p : Nat.Partition n) : Polynomial ℤ :=\n    (p.parts.map (fun i => (Polynomial.X : Polynomial ℤ) ^ i)).sum\n  let iteratedDerivative (r : ℕ) (f : Polynomial ℤ) : Polynomial ℤ :=\n    Nat.rec (motive := fun _ => Polynomial ℤ) f (fun _ g => Polynomial.derivative g) r\n  ∀ d : ℕ, 0 < d →\n    ∃ (n m : ℕ) (p : Nat.Partition n) (q : Nat.Partition m),\n      p.parts ≠ q.parts ∧\n        ∀ r : ℕ, r ≤ d →\n          (iteratedDerivative r (partitionPolynomial n p)).eval 1 =\n          (iteratedDerivative r (partitionPolynomial m q)).eval 1\n",
+    "state": "preparing",
+    "target_digest": "45962459ee4df283fa355072992c42cde64b548f7e7cb9669ed1686578e02bf7"
+  },
+  "target_id": "proposition"
+}

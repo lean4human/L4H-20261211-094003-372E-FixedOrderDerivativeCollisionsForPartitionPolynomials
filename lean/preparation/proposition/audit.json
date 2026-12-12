@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size zero admits the empty multiset as in the paper. Its zero order evaluation is zero, whereas every nonempty partition has positive length.",
+      "clause": "partition-domain",
+      "conclusion": "Both witnesses have the source partition type, and the collision requirements are imposed on that same pair.",
+      "definitions": "A finite multiset of positive natural parts summing to the index represents the uniquely sorted finite sequence in the source.",
+      "dependencies": "The positive parts and sum conditions are carried by Mathlib natural partitions imported through Mathlib.",
+      "hypotheses": "Positivity belongs to each part and the size is the sum. Each size index ranges over all natural numbers.",
+      "nonvacuity": "Nonempty partitions lie in the domain and Proposition Ten supplies a pair in it for the second order instance.",
+      "quantifiers": "The witnesses include two natural sizes and one partition of each size. They are chosen after the positive order.",
+      "scope_and_credit": "The partition and empty case conventions come from the opening definition of Dawsey, Russell, and Urban on printed page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty multiset gives the zero polynomial. The printed finite upper limit extends to all positive indices by zero coefficients.",
+      "clause": "partition-polynomial",
+      "conclusion": "The multiset sum represents Equation One, with zero coefficients for indices beyond the largest part in the source sum.",
+      "definitions": "Mapping a monomial to every occurrence of a part makes its multiplicity the integral coefficient of the corresponding power.",
+      "dependencies": "The definition uses the indeterminate, powers, multiset sum and integer coefficient polynomial type provided by Mathlib.",
+      "hypotheses": "Every part is positive and the parts multiset is finite. Thus the sum omits a constant term and has finite support.",
+      "nonvacuity": "Repeated parts create repeated summands. The construction recovers the number of parts at one, as the paper observes.",
+      "quantifiers": "The local polynomial definition applies to a partition of every natural size and is applied to each of the two witnesses.",
+      "scope_and_credit": "Equation One on printed page two supplies this unnormalized polynomial. The paper credits Matthew Just with introducing it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero belongs to the inner derivative range. The outer positivity premise excludes zero as a prescribed last order.",
+      "clause": "fixed-positive-order",
+      "conclusion": "For each positive order the statement asks for one pair that serves across the whole initial segment.",
+      "definitions": "The outer order fixes the last derivative in the initial segment. The inner index denotes any natural order within that segment.",
+      "dependencies": "This clause uses natural quantifiers and partitions from Mathlib, together with the locally defined polynomial and derivative.",
+      "hypotheses": "The source fixes a positive order. The witnesses have unrestricted size indices and the derivative segment has no largest part hypothesis.",
+      "nonvacuity": "Proposition Ten establishes the instance with last order two. The qualifying pair may depend on the prescribed order.",
+      "quantifiers": "Every natural order greater than zero is chosen first. The two sizes and partition witnesses are then existentially quantified.",
+      "scope_and_credit": "The authors pose the fixed positive order search in the first paragraph after printed Question Nine on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical parts are excluded even if represented through separate bound variables. The order zero condition excludes an empty and nonempty pair.",
+      "clause": "distinct-witnesses",
+      "conclusion": "The witnesses must have unequal parts multisets while satisfying every evaluation equality for the same pair.",
+      "definitions": "Sorted finite sequences of positive parts are equal exactly when their multisets agree, with multiplicities retained.",
+      "dependencies": "Lean compares the Mathlib part multisets directly, including for witnesses indexed by two natural sizes.",
+      "hypotheses": "The two witness sizes are independently quantified and part inequality supplies the required distinction.",
+      "nonvacuity": "Proposition Ten explicitly produces distinct partitions of equal size and length, showing that distinction is compatible with those consequences.",
+      "quantifiers": "Part inequality constrains the two existential partition witnesses for each prescribed positive order.",
+      "scope_and_credit": "Unequal partitions are explicit in the source paragraph. Equality of size and length follows from the first two evaluations in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Example Eight explicitly includes order zero. Derivatives of order beyond the largest part vanish as stated on printed page nine.",
+      "clause": "iterated-derivative",
+      "conclusion": "Thus the zero order is the input polynomial, and any positive order is the corresponding repeated formal derivative.",
+      "definitions": "Its base is the input polynomial and each successor applies one formal derivative to the polynomial at the previous order.",
+      "dependencies": "The replacement uses Lean natural recursion and Mathlib formal differentiation over integer coefficients.",
+      "hypotheses": "Only a natural order and a polynomial are required. The recursion defines derivatives even beyond the degree.",
+      "nonvacuity": "At order zero each example gives the original polynomial. At order one the recursion gives precisely the ordinary first derivative.",
+      "quantifiers": "The recursor gives a polynomial for every natural derivative order and every input integer polynomial.",
+      "scope_and_credit": "The zero order convention is illustrated in Example Eight on printed page eight. The recursor implements the same derivative notation used in the fixed order question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero compares lengths and order one compares sizes. Both are included because the outer order is positive.",
+      "clause": "initial-derivative-collision",
+      "conclusion": "The equality is an equality of values at one for each order, which is the positive collision assertion asked in the source.",
+      "definitions": "Both partition polynomials are differentiated the same number of times and evaluated at the integer one.",
+      "dependencies": "The conclusion uses integer polynomial evaluation and the local derivative recursor. Integer coefficients and evaluation at one preserve the ordinary derivative values.",
+      "hypotheses": "The upper inequality and natural type together give the inclusive range from zero to the prescribed order.",
+      "nonvacuity": "Proposition Ten supplies the second order equality for equal length and size. The observations on printed page two supply orders zero and one for its witnesses.",
+      "quantifiers": "After the distinct pair is selected, every natural order at most the prescribed order is quantified for that same pair.",
+      "scope_and_credit": "Printed page nine places this equality in the independent fixed order paragraph, and Proposition Ten gives the second order case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a156cc1c390c9278c9221838a549f76f911fe8b0f283c6104b7d091488f2620b",
+  "repository": "lean4human/L4H-20261211-094003-372E-FixedOrderDerivativeCollisionsForPartitionPolynomials",
+  "reviewer_operation": "site-review-17_v62VlYANLA893VVoj9ayQNXAfGso9LHWX8-SJbO4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript preserves the fixed positive order, distinct partition witnesses, inclusive range and equality at one in the first paragraph after Question Nine. The definitions come from printed pages one and two and the zero order convention from Example Eight. The Lean target chooses one pair after each positive order, represents the unnormalized polynomial by a multiset sum, and uses natural recursion to compare all the required evaluations. Proposition Ten answers the second order case, and the printed numbered question has its own pair first separation statement.",
+  "source_digest": "1442b23789108e96871121d2c435d055e22efbe4191df4b08d8eb84ab57714d7",
+  "target_id": "proposition"
+}
