@@ -24,6 +24,30 @@
           "value": "该问题考察每个预先指定长度的起始导数值序列能否在不同分拆中完全相同。零阶和一阶值相等分别推出分拆长度和大小相等。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes the empty partition of zero. Natural derivative orders include zero, and formal differentiation defines the zero polynomial once the degree is exceeded.",
+        "correspondence": {
+          "conclusion": "For every order from zero through the prescribed order, both derivatives evaluated at one agree.",
+          "correspondence": "Lean uses natural partitions and an integer monomial sum, recurses on the order with the original polynomial as base, and expresses the simultaneous equalities at one.",
+          "definitions": "Printed pages one and two define partitions and their unnormalized polynomials. Example Eight on printed page eight explicitly gives the order zero convention.",
+          "hypotheses": "The prescribed order is positive. Both sizes are free to be chosen. The witnesses are distinct and a single pair is used for the whole segment.",
+          "reviewer": "site-review-17_v62VlYANLA893VVoj9ayQNXAfGso9LHWX8-SJbO4",
+          "scope": "The target states the affirmative fixed order collision assertion of the paragraph. Proposition Ten gives the second order case. The printed numbered question quantifies over partition pairs first and seeks a separating derivative with a largest part bound.",
+          "source_statement": "Section Three on printed page nine asks for unequal partitions with coincident derivative evaluations through a fixed positive order in the first paragraph after Question Nine."
+        },
+        "dependencies": "The target imports Mathlib. Its polynomial and iterated derivative are local definitions using multiset sums, natural recursion and formal differentiation.",
+        "domains": "Both partition sizes and both derivative indices are naturals. The polynomials and their evaluations at one are integral.",
+        "evidence": {
+          "audit_sha256": "510d8174c795db70cd40b36d236fc2c07d7108e0aee6986fff83078dd2b63171",
+          "owner_pull_request": 2,
+          "proposal_sha256": "a156cc1c390c9278c9221838a549f76f911fe8b0f283c6104b7d091488f2620b"
+        },
+        "nonvacuity": "Proposition Ten supplies distinct partitions of equal size and length with equal second derivative values at one. Equality of the first two values follows from the observations on printed page two.",
+        "preparer": "site-publication-2daa5eb79e94ca331d7d5e01a1e9ae54043f3b04",
+        "reviewer": "site-review-17_v62VlYANLA893VVoj9ayQNXAfGso9LHWX8-SJbO4",
+        "source_sha256": "1442b23789108e96871121d2c435d055e22efbe4191df4b08d8eb84ab57714d7",
+        "target_digest": "45962459ee4df283fa355072992c42cde64b548f7e7cb9669ed1686578e02bf7"
+      },
       "source": {
         "authors": [
           "Madeline Locus Dawsey",
@@ -36,7 +60,7 @@
         "revision": "2daa5eb79e94ca331d7d5e01a1e9ae54043f3b04",
         "sha256": "1442b23789108e96871121d2c435d055e22efbe4191df4b08d8eb84ab57714d7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "45962459ee4df283fa355072992c42cde64b548f7e7cb9669ed1686578e02bf7"
     }
   }
