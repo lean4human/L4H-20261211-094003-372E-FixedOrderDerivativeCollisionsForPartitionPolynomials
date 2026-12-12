@@ -33,11 +33,11 @@
         "locator": "Section Three, printed page nine, first paragraph after Question Nine, immediately before Proposition Ten. Partition and partition polynomial definitions are on printed pages one and two. 第三节印刷第九页，问题九之后、命题十之前的第一段。整数分拆和分拆多项式的定义见印刷第一页和第二页。",
         "path": "README.md",
         "prior_credit": "Dawsey, Russell, and Urban pose the fixed-order search and prove a second-order case in Proposition Ten. They credit Matthew Just for introducing partition polynomials. 道西、拉塞尔和厄本提出这一固定阶数的子问，并在命题十中证明二阶情形。论文将分拆多项式的引入归功于 Matthew Just。",
-        "revision": "de372a6c3c02d479aeaac42240f45c2f439c1311",
-        "sha256": "27b22e2eb8a5d5bf91a2835bdaf4f50123982fc90a96a53bea488effc0b04e47"
+        "revision": "2daa5eb79e94ca331d7d5e01a1e9ae54043f3b04",
+        "sha256": "1442b23789108e96871121d2c435d055e22efbe4191df4b08d8eb84ab57714d7"
       },
       "state": "preparing",
-      "target_digest": "12aececdd923955a3a5cc9d2374fabc0a9479b6dc432c3c48a93ce196b486669"
+      "target_digest": "45962459ee4df283fa355072992c42cde64b548f7e7cb9669ed1686578e02bf7"
     }
   }
 }
